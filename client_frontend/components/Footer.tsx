@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import {
@@ -8,6 +10,7 @@ import {
   Phone,
   Mail,
   MapPin,
+  ArrowUp,
 } from "lucide-react";
 
 const Footer: React.FC = () => {
@@ -29,6 +32,13 @@ const Footer: React.FC = () => {
     "Beach Access",
     "Fitness Center",
   ];
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <footer className="bg-[#756f75] text-[#F2EAD2] pt-16 pb-8">
@@ -137,14 +147,14 @@ const Footer: React.FC = () => {
 
 {/* Bottom Bar */}
 <div className="border-t border-[#9a959a] pt-6">
-  <div className="flex flex-col md:flex-row justify-between items-center text-sm">
+  <div className="flex flex-col md:flex-row justify-between items-center text-sm gap-4">
     {/* Left: Copyright */}
-    <p className="text-[#e9e9e9] mb-4 md:mb-0">
+    <p className="text-[#e9e9e9]">
       © {new Date().getFullYear()} Sundowner Motel. All Rights Reserved.
     </p>
 
-    {/* Right: Links + Logo */}
-    <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6">
+    {/* Right: Links + Logo + Go to Top */}
+    <div className="flex flex-col md:flex-row items-center gap-4">
       <div className="flex flex-row items-center space-x-2 text-[#e9e9e9]">
         <span>Website Development</span>
         <span>|</span>
@@ -167,6 +177,15 @@ const Footer: React.FC = () => {
           />
         </a>
       </div>
+
+      <button
+        onClick={scrollToTop}
+        className="ml-2 p-2 rounded-md bg-[#6a646a] hover:bg-[#E0C27A] hover:text-[#4C5B6A] transition-colors"
+        aria-label="Go to top"
+        title="Back to top"
+      >
+        <ArrowUp size={20} />
+      </button>
     </div>
   </div>
 </div>
